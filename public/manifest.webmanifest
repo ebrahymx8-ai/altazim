@@ -4,8 +4,16 @@
   "description": "منصة شخصية لتنظيم الصلوات والرياضة والوجبات وترك العادات السلبية بتوقيت مكة المكرمة.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f7f4",
-  "theme_color": "#1f7a5c",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
   "dir": "rtl",
-  "lang": "ar"
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
 }
