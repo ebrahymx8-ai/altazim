@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التزم — معاينة التصميم التفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --surface-soft: #f0f2ec;
+      --surface-hover: #eaece4;
+      --border: #e2e6dc;
+      --text: #1b241e;
+      --text-muted: #5d6a61;
+      --primary: #1f7a5c;
+      --primary-soft: #e6f4ee;
+      --primary-hover: #18624a;
+      --amber: #b86e14;
+      --amber-soft: #fdf3e3;
+      --danger: #b43c3c;
+      --danger-soft: #fbecec;
+      --blue: #2b6796;
+      --blue-soft: #eaf3fa;
+      --shadow: 0 6px 24px rgba(24, 38, 29, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111613;
+      --surface: #18201b;
+      --surface-soft: #202a24;
+      --surface-hover: #27332b;
+      --border: #2c3a31;
+      --text: #eef3ef;
+      --text-muted: #9aa99f;
+      --primary: #3cb98d;
+      --primary-soft: rgba(60, 185, 141, 0.14);
+      --primary-hover: #2fa57b;
+      --amber: #ebb052;
+      --amber-soft: rgba(235, 176, 82, 0.14);
+      --danger: #eb6b6b;
+      --danger-soft: rgba(235, 107, 107, 0.14);
+      --blue: #64a9e3;
+      --blue-soft: rgba(100, 169, 227, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Preview Toolbar */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .preview-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .preview-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Container */
+    .app-wrap {
+      max-width: 1120px;
+      margin: 24px auto 64px;
+      padding: 0 18px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Auth Screen */
+    .auth-shell {
+      max-width: 440px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin: 18px 0;
+    }
+    .auth-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .auth-switch button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--primary); background: var(--surface); }
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { background: var(--surface-hover); }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border: 1px solid transparent; }
+    .btn-amber-soft { background: var(--amber-soft); color: var(--amber); }
+
+    /* Dashboard Header */
+    .dash-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .next-prayer-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 10px 16px;
+      border-radius: 14px;
+    }
+    .next-prayer-pill strong { font-size: 15px; }
+    .next-prayer-pill span { font-size: 13px; opacity: 0.9; }
+
+    /* Live Alert Banner */
+    .live-alert {
+      background: var(--amber-soft);
+      border: 1px solid rgba(184, 110, 20, 0.25);
+      color: var(--amber);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Sections Grid */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .sections-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+    .chip.green { background: var(--primary-soft); color: var(--primary); }
+    .chip.amber { background: var(--amber-soft); color: var(--amber); }
+    .chip.blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* Rows */
+    .item-list { display: flex; flex-direction: column; gap: 9px; }
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .item-row.done {
+      background: var(--primary-soft);
+      border-color: rgba(31, 122, 92, 0.22);
+    }
+    .item-row.highlight {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .item-info { display: flex; flex-direction: column; gap: 2px; }
+    .item-name { font-weight: 600; font-size: 14px; }
+    .item-meta { font-size: 12px; color: var(--text-muted); }
+
+    .done-btn {
+      min-width: 72px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .item-row.done .done-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Week Strip */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .day-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 11px;
+      padding: 7px 4px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .day-pill.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* Habit Card */
+    .habit-box {
+      background: var(--surface-soft);
+      border-radius: 15px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .habit-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .cooldown-btn {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+    .cooldown-btn.ready {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 12, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 18px; }
+    .reason-list {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .reason-list li { margin-bottom: 6px; }
+    .video-placeholder {
+      background: #0f1512;
+      color: #e4ede7;
+      border-radius: 14px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0;
+      text-align: center;
+      padding: 16px;
+    }
+
+    /* Settings & History */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .stat-row:last-child { border-bottom: 0; }
+    .progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar > div {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="preview-badge">معاينة التصميم التفاعلي — مشروع التزم</div>
+    <div class="preview-tabs">
+      <button class="tab-btn active" onclick="switchView('dashboard', this)">اللوحة الرئيسية</button>
+      <button class="tab-btn" onclick="switchView('auth', this)">التسجيل والدخول</button>
+      <button class="tab-btn" onclick="switchView('history', this)">السجل والإحصائيات</button>
+      <button class="tab-btn" onclick="switchView('settings', this)">الإعدادات وكلمة المرور</button>
+    </div>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙 الوضع الداكن</button>
+  </div>
+
+  <div class="app-wrap">
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view active">
+      <div class="dash-header">
+        <div class="brand-mark" style="margin:0;">
+          <div class="logo-box">ت</div>
+          <div>
+            <div style="font-weight:700;font-size:18px;">أهلاً، إبراهيم</div>
+            <div style="font-size:13px;color:var(--text-muted);">الأحد 13 ديسمبر • بتوقيت مكة المكرمة</div>
+          </div>
+        </div>
+
+        <div class="next-prayer-pill">
+          <span>🕌</span>
+          <div>
+            <strong>صلاة العشاء بعد 00:14:22</strong>
+            <div style="font-size:12px;">أذان العشاء بتوقيت مكة: 07:03 م</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-soft" onclick="openModal('customSectionModal')">+ إضافة قسم جديد</button>
+          <button class="btn btn-soft" onclick="switchView('settings', document.querySelectorAll('.tab-btn')[3])">الإعدادات</button>
+        </div>
+      </div>
+
+      <div class="live-alert" id="liveAlert">
+        <span>🔔 تنبيه حي: اقترب وقت صلاة العشاء (متبقي 15 دقيقة) بتوقيت مكة المكرمة</span>
+        <button class="btn btn-amber-soft" style="padding:5px 12px;font-size:12px;" onclick="document.getElementById('liveAlert').style.display='none'">حسناً</button>
+      </div>
+
+      <div class="sections-grid">
+        <!-- 1. Prayer -->
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="icon-badge" style="background:var(--primary-soft);color:var(--primary);">🕌</span> الصلاة</h2>
+            <span class="chip green">توقيت مكة • 4 / 5</span>
+          </div>
+          <div class="item-list">
+            <div class="item-row done" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">الفجر</span><span class="item-meta">05:31 ص • إشعار قبل 15 د</span></div>
+              <button class="done-btn">تم ✓</button>
+            </div>
+            <div class="item-row done" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">الظهر</span><span class="item-meta">12:18 م</span></div>
+              <button class="done-btn">تم ✓</button>
+            </div>
+            <div class="item-row done" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">العصر</span><span class="item-meta">03:20 م</span></div>
+              <button class="done-btn">تم ✓</button>
+            </div>
+            <div class="item-row done" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">المغرب</span><span class="item-meta">05:39 م</span></div>
+              <button class="done-btn">تم ✓</button>
+            </div>
+            <div class="item-row highlight" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">العشاء</span><span class="item-meta">07:03 م • اقترب الوقت</span></div>
+              <button class="done-btn">تم</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Sport -->
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="icon-badge" style="background:var(--blue-soft);color:var(--blue);">🏋️</span> الرياضة</h2>
+            <span class="chip blue" id="workoutTypeBadge">اليوم: حديد</span>
+          </div>
+          <div class="week-strip">
+            <button class="day-pill" onclick="selectDay(this, 'سباحة', false)">السبت</button>
+            <button class="day-pill active" onclick="selectDay(this, 'حديد', false)">الأحد</button>
+            <button class="day-pill" onclick="selectDay(this, 'كارديو', false)">الإثنين</button>
+            <button class="day-pill" onclick="selectDay(this, 'راحة', true)">الثلاثاء</button>
+            <button class="day-pill" onclick="selectDay(this, 'حديد', false)">الأربعاء</button>
+            <button class="day-pill" onclick="selectDay(this, 'كارديو', false)">الخميس</button>
+            <button class="day-pill" onclick="selectDay(this, 'راحة', true)">الجمعة</button>
+          </div>
+          <div class="item-list" id="workoutItems">
+            <div class="item-row done" onclick="toggleDone(this)">
+              <div class="item-info">
+                <span class="item-name">ضغط صدر بالبار (Bench Press)</span>
+                <span class="item-meta">حديد • <a href="#" onclick="event.stopPropagation();openModal('videoModal');return false;" style="color:var(--blue);font-weight:600;">▶ مشاهدة الشرح</a></span>
+              </div>
+              <button class="done-btn">تم ✓</button>
+            </div>
+            <div class="item-row" onclick="toggleDone(this)">
+              <div class="item-info">
+                <span class="item-name">سحب علوي للظهر (Lat Pulldown)</span>
+                <span class="item-meta">حديد • <a href="#" onclick="event.stopPropagation();openModal('videoModal');return false;" style="color:var(--blue);font-weight:600;">▶ مشاهدة الشرح</a></span>
+              </div>
+              <button class="done-btn">تم</button>
+            </div>
+            <div class="item-row" onclick="toggleDone(this)">
+              <div class="item-info">
+                <span class="item-name">سكوات حر (Squats)</span>
+                <span class="item-meta">حديد • <a href="#" onclick="event.stopPropagation();openModal('videoModal');return false;" style="color:var(--blue);font-weight:600;">▶ مشاهدة الشرح</a></span>
+              </div>
+              <button class="done-btn">تم</button>
+            </div>
+          </div>
+          <div id="restState" style="display:none;background:var(--surface-soft);border-radius:14px;padding:18px;text-align:center;">
+            <div style="font-size:22px;">🌿</div>
+            <div style="font-weight:700;">يوم راحة واستشفاء</div>
+            <div style="font-size:13px;color:var(--text-muted);">امنح عضلاتك وقتاً للتعافي، واشرب ماءً كافياً.</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;color:var(--text-muted);">يمكن تعديل نوع اليوم وإضافة تمارين في أي وقت</span>
+            <button class="btn btn-soft" style="padding:6px 12px;font-size:12px;" onclick="alert('يفتح هنا محرر جدول اليوم لإضافة تمرين ورابط فيديو أو تغيير نوع اليوم.')">تعديل الجدول</button>
+          </div>
+        </article>
+
+        <!-- 3. Meals -->
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="icon-badge" style="background:var(--amber-soft);color:var(--amber);">🍽️</span> الوجبات</h2>
+            <span class="chip amber">2 / 3 اليوم</span>
+          </div>
+          <div class="item-list">
+            <div class="item-row done" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">الفطور</span><span class="item-meta">06:00 صباحاً</span></div>
+              <button class="done-btn">تم ✓</button>
+            </div>
+            <div class="item-row done" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">الغداء</span><span class="item-meta">02:00 ظهراً</span></div>
+              <button class="done-btn">تم ✓</button>
+            </div>
+            <div class="item-row highlight" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">العشاء</span><span class="item-meta">08:00 مساءً • حان الوقت</span></div>
+              <button class="done-btn">تم</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Bad Habit -->
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="icon-badge" style="background:var(--danger-soft);color:var(--danger);">🛡️</span> ترك عادة سيئة</h2>
+            <button class="btn btn-soft" style="padding:5px 11px;font-size:12px;" onclick="alert('إضافة أو تعديل عادة مستهدفة بالترك وأسباب التوعية الشخصية.')">+ إضافة / تعديل</button>
+          </div>
+
+          <div class="habit-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-weight:700;font-size:15px;">ترك السهر العشوائي / التدخين</div>
+                <div style="font-size:12px;color:var(--text-muted);">أيام النجاة الحالية: <strong id="cleanDays" style="color:var(--primary);">6 أيام</strong></div>
+              </div>
+              <button class="btn btn-soft" style="padding:4px 10px;font-size:11px;" onclick="toggleCooldownPreview()">معاينة فتح الزر</button>
+            </div>
+
+            <div class="habit-actions">
+              <button class="btn btn-danger-soft" onclick="openModal('relapseModal')">⚠️ رح انتكس</button>
+              <button class="btn cooldown-btn" id="cleanBtn" onclick="claimCleanDay()">⏳ عدت على خير (متبقي 05:18:40)</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Custom Section -->
+        <article class="card" style="grid-column: 1 / -1;">
+          <div class="card-head">
+            <h2 class="card-title"><span class="icon-badge" style="background:var(--primary-soft);color:var(--primary);">✨</span> الأذكار والقراءة <span class="chip">قسم مخصص</span></h2>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-soft" style="padding:5px 11px;font-size:12px;" onclick="openModal('customSectionModal')">تعديل القسم</button>
+            </div>
+          </div>
+          <div class="item-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
+            <div class="item-row done" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">أذكار الصباح</span><span class="item-meta">06:15 ص • تنبيه مفعّل</span></div>
+              <button class="done-btn">تم ✓</button>
+            </div>
+            <div class="item-row" onclick="toggleDone(this)">
+              <div class="item-info"><span class="item-name">قراءة 15 صفحة</span><span class="item-meta">09:00 م • تنبيه مفعّل</span></div>
+              <button class="done-btn">تم</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AUTH VIEW -->
+    <section id="view-auth" class="view">
+      <div class="auth-shell">
+        <div class="brand-mark">
+          <div class="logo-box">ت</div>
+          <div>
+            <h1 style="margin:0;font-size:20px;">مشروع التزم</h1>
+            <div style="font-size:13px;color:var(--text-muted);">تنظيم صلاتك، رياضتك، وجباتك، وثباتك</div>
+          </div>
+        </div>
+        <div class="auth-switch">
+          <button class="active" onclick="this.classList.add('active');this.nextElementSibling.classList.remove('active');document.getElementById('authSubmit').textContent='إنشاء الحساب والبدء'">تسجيل جديد</button>
+          <button onclick="this.classList.add('active');this.previousElementSibling.classList.remove('active');document.getElementById('authSubmit').textContent='تسجيل الدخول'">دخول</button>
+        </div>
+        <div class="field">
+          <label>اسم المستخدم</label>
+          <input class="input" type="text" placeholder="مثال: ibrahim" value="ibrahim" />
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input class="input" type="password" placeholder="••••••••" value="12345678" />
+        </div>
+        <button id="authSubmit" class="btn btn-primary" style="width:100%;margin-top:6px;" onclick="switchView('dashboard', document.querySelectorAll('.tab-btn')[0])">إنشاء الحساب والبدء</button>
+        <p style="font-size:12px;color:var(--text-muted);text-align:center;margin:14px 0 0;">يتم تجهيز الأقسام الأربعة وقالب التمارين تلقائياً فور التسجيل.</p>
+      </div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">📊 السجل التاريخي ونسبة الالتزام</h2>
+          <span class="chip green">آخر 7 أيام</span>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="stat-row"><span>الصلاة (بتوقيت مكة)</span><strong>94% • سلسلة 12 يوم</strong></div>
+            <div class="progress-bar"><div style="width:94%;"></div></div>
+            <div class="stat-row" style="margin-top:12px;"><span>الرياضة الأسبوعية</span><strong>85% • 5 حصص</strong></div>
+            <div class="progress-bar"><div style="width:85%;background:var(--blue);"></div></div>
+            <div class="stat-row" style="margin-top:12px;"><span>الوجبات اليومية</span><strong>90%</strong></div>
+            <div class="progress-bar"><div style="width:90%;background:var(--amber);"></div></div>
+          </div>
+          <div>
+            <div style="font-weight:700;margin-bottom:8px;">سجل الأيام الأخيرة</div>
+            <div class="item-list">
+              <div class="item-row"><span>السبت 12 ديسمبر</span><span class="chip green">11 / 11 مكتمل</span></div>
+              <div class="item-row"><span>الجمعة 11 ديسمبر</span><span class="chip green">9 / 10 مكتمل</span></div>
+              <div class="item-row"><span>الخميس 10 ديسمبر</span><span class="chip amber">8 / 11 مكتمل</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-settings" class="view">
+      <div class="two-col">
+        <div class="card">
+          <h2 class="card-title">🔐 تغيير كلمة المرور</h2>
+          <div class="field"><label>كلمة المرور الحالية</label><input class="input" type="password" placeholder="••••••••" /></div>
+          <div class="field"><label>كلمة المرور الجديدة</label><input class="input" type="password" placeholder="••••••••" /></div>
+          <div class="field"><label>تأكيد كلمة المرور الجديدة</label><input class="input" type="password" placeholder="••••••••" /></div>
+          <button class="btn btn-primary" onclick="alert('تم حفظ كلمة المرور الجديدة بأمان.')">حفظ كلمة المرور</button>
+        </div>
+        <div class="card">
+          <h2 class="card-title">🔔 الإشعارات وأوقات الوجبات</h2>
+          <div class="field"><label>تنبيه اقتراب الصلاة (بالدقائق)</label><input class="input" type="number" value="15" /></div>
+          <div class="two-col" style="gap:10px;">
+            <div class="field"><label>الفطور</label><input class="input" type="time" value="06:00" /></div>
+            <div class="field"><label>الغداء</label><input class="input" type="time" value="14:00" /></div>
+          </div>
+          <div class="field"><label>العشاء</label><input class="input" type="time" value="20:00" /></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-soft" onclick="alert('تم إرسال إشعار تجريبي بنجاح!')">اختبار الإشعارات</button>
+            <button class="btn btn-primary" onclick="alert('تم حفظ الإعدادات.')">حفظ الإعدادات</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RELAPSE MODAL -->
+  <div class="modal-backdrop" id="relapseModal">
+    <div class="modal">
+      <h3>🛡️ تمهّل لحظة… أنت أقوى من هذه الرغبة</h3>
+      <p style="font-size:14px;color:var(--text-muted);margin:0;">تذكّر لماذا قررت ترك هذه العادة:</p>
+      <ul class="reason-list">
+        <li>تستنزف وقتك وطاقتك وتؤخر أهدافك اليومية.</li>
+        <li>أنت واصلت <strong>6 أيام نظيفة</strong> — لحظة صبر تحفظ تعبك كله.</li>
+        <li>غيّر مكانك فوراً أو توضأ أو اشرب كوب ماء وخذ نفساً عميقاً.</li>
+      </ul>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="closeModal('relapseModal')">تماسكت ولن أنتكس 💪</button>
+        <button class="btn btn-danger-soft" onclick="recordRelapse()">انتكست للأسف (إعادة التصفير)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO MODAL -->
+  <div class="modal-backdrop" id="videoModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>▶ شرح التمرين: ضغط صدر بالبار</h3>
+        <button class="btn btn-soft" style="padding:4px 10px;" onclick="closeModal('videoModal')">✕</button>
+      </div>
+      <div class="video-placeholder">
+        <div style="font-size:28px;">🎬</div>
+        <div>مشغّل الفيديو المدمج (YouTube / MP4)</div>
+        <div style="font-size:12px;opacity:0.75;">يعرض مقطع الشرح مباشرة داخل التطبيق مع رابط فتح خارجي احتياطي</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <button class="btn btn-soft" onclick="closeModal('videoModal')">إغلاق</button>
+        <button class="btn btn-primary" onclick="alert('يفتح رابط الفيديو الأصلي في نافذة جديدة كخيار احتياطي.')">فتح الرابط خارجياً ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM SECTION MODAL -->
+  <div class="modal-backdrop" id="customSectionModal">
+    <div class="modal">
+      <h3>✨ إضافة قسم مخصص جديد</h3>
+      <div class="field"><label>اسم القسم</label><input class="input" placeholder="مثال: القراءة اليومية / الأذكار" /></div>
+      <div class="field"><label>بنود القسم (بند + وقت اختياري)</label><input class="input" placeholder="مثال: قراءة 10 صفحات — 09:00 م" /></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-soft" onclick="closeModal('customSectionModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="closeModal('customSectionModal')">حفظ القسم</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cleanUnlocked = false;
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeBtn").textContent = isDark ? "🌙 الوضع الداكن" : "☀️ الوضع الفاتح";
+    }
+    function switchView(name, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+    function toggleDone(row) {
+      row.classList.toggle("done");
+      const btn = row.querySelector(".done-btn");
+      btn.textContent = row.classList.contains("done") ? "تم ✓" : "تم";
+    }
+    function selectDay(pill, type, isRest) {
+      document.querySelectorAll(".day-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      document.getElementById("workoutTypeBadge").textContent = "اليوم: " + type;
+      document.getElementById("workoutItems").style.display = isRest ? "none" : "flex";
+      document.getElementById("restState").style.display = isRest ? "block" : "none";
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function toggleCooldownPreview() {
+      cleanUnlocked = !cleanUnlocked;
+      const btn = document.getElementById("cleanBtn");
+      if (cleanUnlocked) {
+        btn.classList.add("ready");
+        btn.textContent = "✅ عدت على خير (مرت 24 ساعة!)";
+      } else {
+        btn.classList.remove("ready");
+        btn.textContent = "⏳ عدت على خير (متبقي 05:18:40)";
+      }
+    }
+    function claimCleanDay() {
+      if (!cleanUnlocked) return;
+      const el = document.getElementById("cleanDays");
+      const current = parseInt(el.textContent, 10) || 0;
+      el.textContent = (current + 1) + " أيام";
+      cleanUnlocked = false;
+      const btn = document.getElementById("cleanBtn");
+      btn.classList.remove("ready");
+      btn.textContent = "⏳ عدت على خير (متبقي 23:59:59)";
+    }
+    function recordRelapse() {
+      document.getElementById("cleanDays").textContent = "0 أيام";
+      cleanUnlocked = false;
+      const btn = document.getElementById("cleanBtn");
+      btn.classList.remove("ready");
+      btn.textContent = "⏳ عدت على خير (متبقي 23:59:59)";
+      closeModal("relapseModal");
+    }
+  </script>
+</body>
+</html>
