@@ -11,8 +11,11 @@ export default async function HomePage() {
     redirect('/login');
   }
 
-  const data = getServerCore().getDashboardBootstrap(userId);
-  const arabicDateLabel = formatMakkahArabicHeaderDate(new Date());
-
-  return <DashboardShell initialData={data} arabicDateLabel={arabicDateLabel} />;
+  try {
+    const data = getServerCore().getDashboardBootstrap(userId);
+    const arabicDateLabel = formatMakkahArabicHeaderDate(new Date());
+    return <DashboardShell initialData={data} arabicDateLabel={arabicDateLabel} />;
+  } catch {
+    redirect('/login');
+  }
 }
