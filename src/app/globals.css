@@ -1,44 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f7f4;
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-soft: #f0f2ec;
-  --surface-hover: #eaece4;
-  --border: #e2e6dc;
-  --text: #1b241e;
-  --text-muted: #5d6a61;
-  --primary: #1f7a5c;
-  --primary-soft: #e6f4ee;
-  --primary-hover: #18624a;
-  --amber: #b86e14;
-  --amber-soft: #fdf3e3;
-  --danger: #b43c3c;
-  --danger-soft: #fbecec;
-  --blue: #2b6796;
-  --blue-soft: #eaf3fa;
-  --shadow: 0 6px 24px rgba(24, 38, 29, 0.06);
+  --surface-soft: #f1f5f9;
+  --surface-hover: #e2e8f0;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #0f766e;
+  --primary-soft: #ccfbf1;
+  --primary-hover: #0d9488;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --danger: #e11d48;
+  --danger-soft: #ffe4e6;
+  --blue: #2563eb;
+  --blue-soft: #dbeafe;
+  --violet: #7c3aed;
+  --violet-soft: #ede9fe;
+  --shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
   --radius: 16px;
 }
 
 [data-theme="dark"] {
-  --bg: #111613;
-  --surface: #18201b;
-  --surface-soft: #202a24;
-  --surface-hover: #27332b;
-  --border: #2c3a31;
-  --text: #eef3ef;
-  --text-muted: #9aa99f;
-  --primary: #3cb98d;
-  --primary-soft: rgba(60, 185, 141, 0.14);
-  --primary-hover: #2fa57b;
-  --amber: #ebb052;
-  --amber-soft: rgba(235, 176, 82, 0.14);
-  --danger: #eb6b6b;
-  --danger-soft: rgba(235, 107, 107, 0.14);
-  --blue: #64a9e3;
-  --blue-soft: rgba(100, 169, 227, 0.14);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-soft: #1e293b;
+  --surface-hover: #334155;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #2dd4bf;
+  --primary-soft: rgba(45, 212, 191, 0.14);
+  --primary-hover: #14b8a6;
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.14);
+  --blue: #60a5fa;
+  --blue-soft: rgba(96, 165, 250, 0.14);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.14);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -52,7 +56,7 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-ibm-plex-arabic), "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
   line-height: 1.6;
   transition: background 0.2s ease, color 0.2s ease;
 }

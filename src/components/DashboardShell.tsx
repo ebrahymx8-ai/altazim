@@ -21,6 +21,7 @@ import {
   sendBrowserNotification,
 } from '@/lib/notifications';
 import { parseVideoUrl } from '@/lib/video';
+import { SectionIcon } from './SectionIcon';
 import { ThemeToggle } from './ThemeToggle';
 
 interface DashboardShellProps {
@@ -90,6 +91,23 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
   const selectedDayInfo = workoutDays.find((d) => d.dayOfWeek === selectedDay);
   const selectedActivity: ActivityType = selectedDayInfo?.activityType ?? 'rest';
   const dayExercises = exercises.filter((e) => e.dayOfWeek === selectedDay);
+
+  const todayDayInfo = workoutDays.find((d) => d.dayOfWeek === initialData.makkahDayOfWeek);
+  const todayExercisesList =
+    todayDayInfo?.activityType === 'rest'
+      ? []
+      : exercises.filter((e) => e.dayOfWeek === initialData.makkahDayOfWeek);
+  const customItemsList = customSections.flatMap((s) => s.items);
+
+  const totalDailyItems =
+    prayers.length + todayExercisesList.length + meals.length + customItemsList.length;
+  const completedDailyItems =
+    prayers.filter((p) => p.completed).length +
+    todayExercisesList.filter((e) => completedExerciseIds.includes(e.id)).length +
+    meals.filter((m) => m.completed).length +
+    customItemsList.filter((i) => i.completed).length;
+  const completionPercent =
+    totalDailyItems > 0 ? Math.round((completedDailyItems / totalDailyItems) * 100) : 0;
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -405,6 +423,42 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
         </div>
       ) : null}
 
+      <section
+        className="card"
+        style={{ marginBottom: 18, padding: '16px 20px', gap: 10 }}
+        aria-label="نسبة الإنجاز اليومي"
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+          <div style={{ fontWeight: 700, fontSize: 15 }}>نسبة الإنجاز اليومي</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+              {completedDailyItems} من {totalDailyItems} التزام
+            </span>
+            <span className="chip green" style={{ fontSize: 13, fontWeight: 700 }}>
+              {completionPercent}%
+            </span>
+          </div>
+        </div>
+        <div
+          style={{
+            height: 10,
+            borderRadius: 999,
+            background: 'var(--surface-soft)',
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              width: `${completionPercent}%`,
+              height: '100%',
+              background: 'var(--primary)',
+              borderRadius: 999,
+              transition: 'width 0.25s ease',
+            }}
+          />
+        </div>
+      </section>
+
       <div className="sections-grid">
         {/* 1. قسم الصلاة */}
         <article className="card">
@@ -414,7 +468,7 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
                 className="icon-badge"
                 style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}
               >
-                🕌
+                <SectionIcon kind="prayer" />
               </span>
               الصلاة
             </h2>
@@ -454,7 +508,7 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
                 className="icon-badge"
                 style={{ background: 'var(--blue-soft)', color: 'var(--blue)' }}
               >
-                🏋️
+                <SectionIcon kind="sport" />
               </span>
               الرياضة
             </h2>
@@ -636,7 +690,7 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
                 className="icon-badge"
                 style={{ background: 'var(--amber-soft)', color: 'var(--amber)' }}
               >
-                🍽️
+                <SectionIcon kind="meals" />
               </span>
               الوجبات
             </h2>
@@ -673,7 +727,7 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
                 className="icon-badge"
                 style={{ background: 'var(--danger-soft)', color: 'var(--danger)' }}
               >
-                🛡️
+                <SectionIcon kind="habits" />
               </span>
               ترك عادة سيئة
             </h2>
@@ -814,9 +868,9 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
               <h2 className="card-title">
                 <span
                   className="icon-badge"
-                  style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}
+                  style={{ background: 'var(--violet-soft)', color: 'var(--violet)' }}
                 >
-                  ✨
+                  <SectionIcon kind="custom" />
                 </span>
                 {section.title}
                 <span className="chip">قسم مخصص</span>
