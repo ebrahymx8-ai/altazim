@@ -24,9 +24,18 @@ import { parseVideoUrl } from '@/lib/video';
 import { SectionIcon } from './SectionIcon';
 import { ThemeToggle } from './ThemeToggle';
 
+export type ActiveSection =
+  | 'home'
+  | 'prayer'
+  | 'sport'
+  | 'meals'
+  | 'habits'
+  | { customId: string };
+
 interface DashboardShellProps {
   initialData: DashboardBootstrap;
   arabicDateLabel: string;
+  activeSection?: ActiveSection;
 }
 
 const ARABIC_WEEKDAYS: Array<{ dayOfWeek: number; label: string }> = [
@@ -55,7 +64,11 @@ function formatTimeArabic(hhmm: string): string {
   return `${String(hour12).padStart(2, '0')}:${minStr} ${period}`;
 }
 
-export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellProps) {
+export function DashboardShell({
+  initialData,
+  arabicDateLabel,
+  activeSection = 'home',
+}: DashboardShellProps) {
   const router = useRouter();
   const [selectedDay, setSelectedDay] = useState<number>(initialData.makkahDayOfWeek);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -460,8 +473,115 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
       </section>
 
       <div className="sections-grid">
+        {activeSection === 'home' ? (
+          <>
+            <Link href="/prayers" className="floating-card">
+              <div className="card-head">
+                <h2 className="card-title">
+                  <span
+                    className="icon-badge"
+                    style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}
+                  >
+                    <SectionIcon kind="prayer" />
+                  </span>
+                  الصلاة
+                </h2>
+                <span className="chip green">{prayers.filter((p) => p.completed).length} / 5</span>
+              </div>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+                أوقات مكة بتقويم أم القرى • القادمة: {initialData.nextPrayer.label}
+              </div>
+            </Link>
+
+            <Link href="/sport" className="floating-card">
+              <div className="card-head">
+                <h2 className="card-title">
+                  <span
+                    className="icon-badge"
+                    style={{ background: 'var(--blue-soft)', color: 'var(--blue)' }}
+                  >
+                    <SectionIcon kind="sport" />
+                  </span>
+                  الرياضة
+                </h2>
+                <span className="chip blue">{ACTIVITY_LABELS[selectedActivity]}</span>
+              </div>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+                الجدول الأسبوعي للتمارين ومقاطع الشرح
+              </div>
+            </Link>
+
+            <Link href="/meals" className="floating-card">
+              <div className="card-head">
+                <h2 className="card-title">
+                  <span
+                    className="icon-badge"
+                    style={{ background: 'var(--amber-soft)', color: 'var(--amber)' }}
+                  >
+                    <SectionIcon kind="meals" />
+                  </span>
+                  الوجبات
+                </h2>
+                <span className="chip amber">{meals.filter((m) => m.completed).length} / 3</span>
+              </div>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+                الفطور والغداء والعشاء في الأوقات المحددة
+              </div>
+            </Link>
+
+            <Link href="/habits" className="floating-card">
+              <div className="card-head">
+                <h2 className="card-title">
+                  <span
+                    className="icon-badge"
+                    style={{ background: 'var(--danger-soft)', color: 'var(--danger)' }}
+                  >
+                    <SectionIcon kind="habits" />
+                  </span>
+                  ترك عادة سيئة
+                </h2>
+                <span className="chip">{badHabits.length} عادة</span>
+              </div>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+                التدخل عند الانتكاس ومؤقت 24 ساعة نظيفة
+              </div>
+            </Link>
+
+            {customSections.map((section) => (
+              <Link
+                href={`/custom/${section.id}`}
+                className="floating-card"
+                key={section.id}
+              >
+                <div className="card-head">
+                  <h2 className="card-title">
+                    <span
+                      className="icon-badge"
+                      style={{ background: 'var(--violet-soft)', color: 'var(--violet)' }}
+                    >
+                      <SectionIcon kind="custom" />
+                    </span>
+                    {section.title}
+                  </h2>
+                  <span className="chip">
+                    {section.items.filter((i) => i.completed).length} / {section.items.length}
+                  </span>
+                </div>
+                <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>قسم مخصص</div>
+              </Link>
+            ))}
+          </>
+        ) : (
+          <div style={{ gridColumn: '1 / -1', marginBottom: 4 }}>
+            <Link href="/" className="btn btn-soft">
+              ← العودة للوحة الرئيسية
+            </Link>
+          </div>
+        )}
+
         {/* 1. قسم الصلاة */}
-        <article className="card">
+        {activeSection === 'prayer' ? (
+        <article className="card" style={{ gridColumn: '1 / -1' }}>
           <div className="card-head">
             <h2 className="card-title">
               <span
@@ -499,9 +619,11 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
             ))}
           </div>
         </article>
+        ) : null}
 
         {/* 2. قسم الرياضة */}
-        <article className="card">
+        {activeSection === 'sport' ? (
+        <article className="card" style={{ gridColumn: '1 / -1' }}>
           <div className="card-head">
             <h2 className="card-title">
               <span
@@ -681,9 +803,11 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
             </div>
           )}
         </article>
+        ) : null}
 
         {/* 3. قسم الوجبات */}
-        <article className="card">
+        {activeSection === 'meals' ? (
+        <article className="card" style={{ gridColumn: '1 / -1' }}>
           <div className="card-head">
             <h2 className="card-title">
               <span
@@ -718,9 +842,11 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
             ))}
           </div>
         </article>
+        ) : null}
 
         {/* 4. قسم ترك عادة سيئة */}
-        <article className="card">
+        {activeSection === 'habits' ? (
+        <article className="card" style={{ gridColumn: '1 / -1' }}>
           <div className="card-head">
             <h2 className="card-title">
               <span
@@ -861,8 +987,12 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
             </div>
           )}
         </article>
+        ) : null}
 
-        {customSections.map((section) => (
+        {typeof activeSection === 'object' && 'customId' in activeSection
+          ? customSections
+              .filter((s) => s.id === activeSection.customId)
+              .map((section) => (
           <article className="card" key={section.id} style={{ gridColumn: '1 / -1' }}>
             <div className="card-head">
               <h2 className="card-title">
@@ -983,7 +1113,8 @@ export function DashboardShell({ initialData, arabicDateLabel }: DashboardShellP
               </div>
             )}
           </article>
-        ))}
+        ))
+          : null}
       </div>
 
       {showAddSection ? (
