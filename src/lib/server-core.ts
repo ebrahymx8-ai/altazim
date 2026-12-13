@@ -21,6 +21,9 @@ export function getDatabasePath(): string {
   if (process.env.ALTAZIM_DB_PATH) {
     return process.env.ALTAZIM_DB_PATH;
   }
+  if (process.env.VERCEL) {
+    return '/tmp/altazim.db';
+  }
   return path.join(process.cwd(), '.data', 'altazim.db');
 }
 
