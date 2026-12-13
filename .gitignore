@@ -2,6 +2,7 @@ node_modules/
 .next/
 out/
 .worktrees/
+.data/
 *.db
 *.db-shm
 *.db-wal
@@ -9,3 +10,4 @@ out/
 .env*
 playwright-report/
 test-results/
+next-env.d.ts
