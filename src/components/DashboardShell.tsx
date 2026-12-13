@@ -357,7 +357,13 @@ export function DashboardShell({
     <main className="app-wrap">
       <header className="dash-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div className="logo-box">ت</div>
+          <div className="logo-box" style={{ overflow: 'hidden', padding: 0 }}>
+            <img
+              src="/icon.jpg"
+              alt="التزم"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          </div>
           <div>
             <div style={{ fontWeight: 700, fontSize: 18 }}>أهلاً، {initialData.user.username}</div>
             <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>

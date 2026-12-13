@@ -30,6 +30,8 @@ export default async function RootLayout({
   return (
     <html lang="ar" dir="rtl" data-theme={initialTheme}>
       <head>
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/icon.jpg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
