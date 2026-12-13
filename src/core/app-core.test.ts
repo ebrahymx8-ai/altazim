@@ -33,9 +33,9 @@ describe('AppCore Seam — Auth, Seed & Preferences', () => {
     expect(dashboard.makkahDayOfWeek).toBe(0); // Sunday
     expect(dashboard.workoutDays).toHaveLength(7);
     expect(dashboard.meals).toEqual([
-      { key: 'breakfast', label: 'الفطور', time: '06:00' },
-      { key: 'lunch', label: 'الغداء', time: '14:00' },
-      { key: 'dinner', label: 'العشاء', time: '20:00' },
+      { key: 'breakfast', label: 'الفطور', time: '06:00', completed: false },
+      { key: 'lunch', label: 'الغداء', time: '14:00', completed: false },
+      { key: 'dinner', label: 'العشاء', time: '20:00', completed: false },
     ]);
     expect(dashboard.todayExercises.length).toBeGreaterThan(0);
     for (const exercise of dashboard.todayExercises) {

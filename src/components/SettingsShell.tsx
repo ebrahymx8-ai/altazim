@@ -3,6 +3,11 @@
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import type { AuthSessionResult } from '@/core/types';
+import {
+  playGentleChime,
+  requestBrowserNotificationPermission,
+  sendBrowserNotification,
+} from '@/lib/notifications';
 import { ThemeToggle } from './ThemeToggle';
 
 interface SettingsShellProps {
@@ -233,9 +238,30 @@ export function SettingsShell({ initialSession }: SettingsShellProps) {
               </div>
             ) : null}
 
-            <button type="submit" className="btn btn-primary" disabled={savingPref}>
-              {savingPref ? 'جاري الحفظ...' : 'حفظ الإعدادات'}
-            </button>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button type="submit" className="btn btn-primary" disabled={savingPref}>
+                {savingPref ? 'جاري الحفظ...' : 'حفظ الإعدادات'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-soft"
+                onClick={async () => {
+                  const perm = await requestBrowserNotificationPermission();
+                  playGentleChime();
+                  sendBrowserNotification(
+                    'اختبار إشعارات التزم',
+                    'تم تفعيل التنبيهات بنجاح بتوقيت مكة المكرمة.',
+                  );
+                  setPrefMessage(
+                    perm === 'granted'
+                      ? 'تم إرسال إشعار تجريبي وصوت التنبيه بنجاح.'
+                      : 'تم تشغيل التنبيه الصوتي (صلاحية إشعارات المتصفح: ' + perm + ').',
+                  );
+                }}
+              >
+                🔔 اختبار الإشعارات
+              </button>
+            </div>
           </form>
         </section>
       </div>
