@@ -383,3 +383,32 @@ body {
   box-shadow: 0 22px 44px rgba(15, 23, 42, 0.14);
   border-color: var(--primary);
 }
+
+@keyframes floatCard {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.floating-card {
+  animation: floatCard 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.floating-card:nth-child(2n) {
+  animation-duration: 4.3s;
+  animation-delay: 0.6s;
+}
+
+.floating-card:nth-child(3n) {
+  animation-duration: 4.7s;
+  animation-delay: 1.2s;
+}
+
+.floating-card:hover {
+  animation-play-state: paused;
+  transform: translateY(-10px) scale(1.015);
+}
