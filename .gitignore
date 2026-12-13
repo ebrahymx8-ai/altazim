@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.worktrees/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+.env*
+playwright-report/
+test-results/
